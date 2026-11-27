@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CEStars Launcher</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      color: #242424;
+      text-align: center;
+      margin: 0;
+      padding: 70px 20px;
+    }
+
+    .card {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 35px;
+      border-radius: 12px;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.12);
+    }
+
+    h2 {
+      color: #0078d4;
+    }
+
+    #countdown {
+      font-size: 26px;
+      font-weight: bold;
+      color: #0078d4;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 15px;
+      background: #0078d4;
+      color: white;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 6px;
+    }
+
+    iframe {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      border: 0;
+      opacity: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h2>Opening CEStars</h2>
+
+    <p>Please wait while your ITE session is prepared.</p>
+
+    <p>
+      Redirecting in
+      <span id="countdown">5</span>
+      seconds...
+    </p>
+
+    <p style="font-size:13px;color:#666;">
+      If CEStars does not open correctly, use the button below
+      to access DOHub first.
+    </p>
+
+    <a class="button"
+       href="https://dohub.ite.edu.sg/home_t.php">
+       Open DOHub
+    </a>
+  </div>
+
+  <!-- Attempt to initialise the normal DOHub session -->
+  <iframe
+    src="https://dohub.ite.edu.sg/home_t.php"
+    title="DOHub authentication">
+  </iframe>
+
+  <script>
+    const CEStars =
+      "https://citrine.ite.edu.sg/cestars5/homeS.php";
+
+    let seconds = 3;
+
+    const timer = setInterval(function () {
+
+      seconds--;
+
+      document.getElementById("countdown").textContent =
+        Math.max(seconds, 0);
+
+      if (seconds <= 0) {
+        clearInterval(timer);
+        window.location.replace(CEStars);
+      }
+
+    }, 1000);
+  </script>
+
+</body>
+</html>
